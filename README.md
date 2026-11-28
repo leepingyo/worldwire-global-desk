@@ -135,3 +135,9 @@ The War Zone、The Aviationist、Breaking Defense、Air & Space Forces Magazine 
 需要 Workers AI 綁定 `AI`，使用 `@cf/meta/llama-3.1-8b-instruct-fast`，僅傳送標題與短摘錄。D1 的 `headline_batches` 表會自動建立。AI 用量依帳號方案及額度計算。未設定 AI 時顯示服務未設定，不會假裝已翻譯。`node scripts/check-headlines.mjs` 驗證時間窗口、去重、排程鎖及失敗狀態。
 
 Q版「小地球記者」是本專案原創 SVG，使用於品牌與 favicon；來源檔為 `assets/worldwire-logo.svg`，由 Worker `/logo.svg` 提供。
+
+## 專區顯示與討論趨勢調整
+
+中國與港澳以當地中文來源優先排序，保留當地英文來源作補充。日韓以當地日語、韓語來源優先；英文作補充，已標示付費或可能受限的文章只在付費報導區顯示。台灣專區依來源名稱、原媒體網址及導向網址排除 Facebook，並於搜尋查詢排除其網域；其他媒體針對 Facebook 的新聞仍可收入。付費判斷依來源預設、網址及 RSS 標示，未抓取全文或登入驗證每則付費牆。
+
+新增「國際新聞討論趨勢」側欄卡片，使用既有 RSS 資料、零新增 AI 呼叫。比較近一小時與前一小時的主題報導量，至少兩家不同媒體提及才顯示；排除搜尋索引、智庫、Facebook，避免重複計數。這是跨媒體新聞關注主題，不是完整事件聚類或 Reddit 社群統計。Reddit 搜尋連結由使用者自行開啟；網站未讀取 Reddit、未捏造票數或留言數。卡片隨既有五分鐘同步更新，沿用原側欄響應式設定。
