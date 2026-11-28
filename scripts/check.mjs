@@ -54,6 +54,32 @@ for (const [title, expected] of [
   ['Environmental champion honoured', '綜合']
 ]) assert.equal(classify(title, {}), expected, title);
 assert.equal(classify('Public health update', {category:'健康'}), '醫療與健康');
+const {isFacebookArticle,isPaidArticle,sectionAllowsArticle,sectionPriority,buildNewsTrends} = new Function(categorySource + ';return {isFacebookArticle,isPaidArticle,sectionAllowsArticle,sectionPriority,buildNewsTrends};')();
+const article=(overrides={})=>({title:'Taiwan policy update',desc:'',date:Date.now()-1000,url:'https://news.example/report',f:{name:'News',publisher:'News',country:'日本',lang:'ja'},...overrides});
+for(const a of [article({f:{name:'Facebook'}}),article({url:'https://m.facebook.com/story.php?id=1'}),article({publisherUrl:'https://www.facebook.com/'}),article({url:'https://www.bing.com/news?url=https%253A%252F%252Ffb.watch%252Fexample'})]){
+  assert.ok(isFacebookArticle(a));assert.ok(!sectionAllowsArticle(a,'taiwan'));
+}
+assert.ok(sectionAllowsArticle(article({title:'Taiwan investigates Facebook advertising',f:{name:'CNA',lang:'en'}}),'taiwan'),'legitimate reporting about Facebook stays');
+assert.ok(!isFacebookArticle(article({url:'https://facebook.com.example.org/news'})));
+for(const a of [article({paid:true}),article({url:'https://www.japantimes.co.jp/news/example'}),article({title:'この記事は有料です'}),article({title:'구독자 전용 기사'}),article({publisherUrl:'https://asia.nikkei.com'})]){
+  assert.ok(isPaidArticle(a));assert.ok(!sectionAllowsArticle(a,'jpkorea'));assert.ok(sectionAllowsArticle(a,'paid'));
+}
+assert.ok(sectionAllowsArticle(article(),'jpkorea'));
+assert.ok(sectionAllowsArticle(article({f:{country:'韓國',lang:'ko'}}),'jpkorea'));
+assert.ok(sectionPriority(article(),'jpkorea')<sectionPriority(article({f:{country:'日本',lang:'en'}}),'jpkorea'));
+assert.ok(sectionPriority(article({f:{country:'香港',lang:'zh-Hant'}}),'china')<sectionPriority(article({f:{country:'香港',lang:'en'}}),'china'));
+const trendNow=Date.now();
+const trend=buildNewsTrends([
+ article({title:'Taiwan policy',date:trendNow-1000,f:{publisher:'A',name:'A'}}),
+ article({title:'Taiwan policy',date:trendNow-1000,f:{publisher:'A',name:'A'}}),
+ article({title:'China policy',date:trendNow-2000,f:{publisher:'B',name:'B'}}),
+ article({title:'Taiwan earlier',date:trendNow-4000000,f:{publisher:'A',name:'A'}}),
+ article({title:'Taiwan future',date:trendNow+1000,f:{publisher:'C',name:'C'}}),
+ article({title:'Taiwan search',date:trendNow-1000,f:{publisher:'D',name:'D',search:true}})
+],trendNow).find(t=>t.label==='台海與中國');
+assert.equal(trend.count,2);assert.equal(trend.publishers,2);assert.equal(trend.delta,1);
+assert.ok(html.includes('非 Reddit 票數或留言統計'));
+assert.ok(!html.includes('日本與韓國英文新聞，保留英文原標題與來源。'));
 const {isTaiwan, isF16, deduplicate} = new Function(categorySource + '; return {isTaiwan,isF16,deduplicate};')();
 const isExcludedArticle = new Function(categorySource + '; return isExcludedArticle;')();
 for (const article of [
