@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import worker from '../worker/index.js';
+const response=await worker.fetch(new Request('https://worldwire.example/'));
+const html=await response.text();
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const queueText=script.slice(script.indexOf('async function runSourceQueue'),script.indexOf('function renderLoadState'));
+const queue=new Function(queueText+';return runSourceQueue')();
+let active=0,peak=0,completed=[];
+await queue(Array.from({length:19},(_,i)=>i),async n=>{active++;peak=Math.max(active,peak);await new Promise(r=>setTimeout(r,n%3));completed.push(n);active--},3);
+assert.equal(peak,3);assert.equal(completed.length,19);assert.equal(new Set(completed).size,19);
+await queue([],()=>assert.fail('Empty queue invoked handler'));
+assert.match(response.headers.get('Content-Security-Policy'),/frame-src https:\/\/ticker\.polymarket\.com/);
+assert.ok(!html.includes('<iframe'));
+const embedsText=script.slice(script.indexOf('const predictionEmbeds='),script.indexOf('function loadPredictionEmbed'));
+const embeds=new Function(embedsText+';return predictionEmbeds')();
+assert.equal(Object.keys(embeds).length,4);
+for(const url of Object.values(embeds)){const u=new URL(url);assert.equal(u.origin,'https://ticker.polymarket.com');assert.equal(u.pathname,'/embed');assert.equal(u.searchParams.get('height'),'48');}
+assert.ok(Object.values(embeds).some(u=>new URL(u).searchParams.get('category')==='Finance & Earnings'));
+assert.match(script,/pendingNews=incoming/);
+assert.match(html,/id="intel-tools"/);
+console.log('Passed: bounded source queue, empty queue, official iframe allowlist, on-demand embed, and category parameters.');
