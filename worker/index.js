@@ -729,19 +729,6 @@ const trackingFeeds=[
     "sourceEvidence": "https://www.lrt.lt/naujienos/naujausi"
   },
   {
-    "name": "台灣・立陶宛文",
-    "country": "立陶宛",
-    "region": "歐洲",
-    "url": "https://news.google.com/rss/search?q=%28%22Taivanas%22+OR+%22Taivano%22+OR+%22Taivan%C4%85%22+OR+%22Taivane%22+OR+%22Taivanui%22+OR+%22Taiwan%22%29+-site%3Afacebook.com+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=lt&gl=LT&ceid=LT%3Alt",
-    "lang": "lt",
-    "watch": "taiwan",
-    "category": "",
-    "search": true,
-    "paid": false,
-    "publisher": "台灣・立陶宛文",
-    "fallback": "https://www.bing.com/news/search?q=%28%22Taivanas%22+OR+%22Taivano%22+OR+%22Taivan%C4%85%22+OR+%22Taivane%22+OR+%22Taivanui%22+OR+%22Taiwan%22%29+-site%3Afacebook.com+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&setlang=lt&mkt=lt-LT"
-  },
-  {
     "name": "RTHK 大中華即時",
     "country": "香港",
     "region": "亞洲",
@@ -856,34 +843,19 @@ const trackingFeeds=[
     "sourceEvidence": "https://www.gcs.gov.mo/rss-feeds/zh-hant"
   },
   {
-    "name": "澳門日報・中文新聞索引",
+    "name": "正報・中文新聞",
     "country": "澳門",
     "region": "亞洲",
-    "url": "https://news.google.com/rss/search?q=site%3Amacaodaily.com&hl=zh-TW&gl=HK&ceid=HK%3Azh-Hant",
+    "url": "https://www.chengpou.com.mo/news.html",
     "lang": "zh-Hant",
     "watch": "china",
     "category": "",
-    "search": true,
-    "paid": false,
-    "publisher": "澳門日報",
-    "fallback": "https://www.bing.com/news/search?q=site%3Amacaodaily.com&format=rss&setlang=zh-Hant&mkt=zh-HK",
-    "requiredDomain": "macaodaily.com",
-    "sourceEvidence": "https://www.macaodaily.com/"
-  },
-  {
-    "name": "正報・中文新聞索引",
-    "country": "澳門",
-    "region": "亞洲",
-    "url": "https://news.google.com/rss/search?q=site%3Achengpou.com.mo&hl=zh-TW&gl=HK&ceid=HK%3Azh-Hant",
-    "lang": "zh-Hant",
-    "watch": "china",
-    "category": "",
-    "search": true,
+    "search": false,
     "paid": false,
     "publisher": "正報",
-    "fallback": "https://www.bing.com/news/search?q=site%3Achengpou.com.mo&format=rss&setlang=zh-Hant&mkt=zh-HK",
-    "requiredDomain": "chengpou.com.mo",
-    "sourceEvidence": "https://www.chengpou.com.mo/news.html"
+    "fallback": "",
+    "sourceEvidence": "https://www.chengpou.com.mo/news.html",
+    "format": "chengpou"
   },
   {
     "name": "Chatham House 最新分析",
@@ -1487,6 +1459,16 @@ async function readSource(feed) {
     const rows=await response.json();
     if(!Array.isArray(rows))throw Error('官方研究資料格式異常');
     articles=rows.map(row=>({title:listingText(row.title?.rendered),description:listingText(row.excerpt?.rendered).slice(0,260),url:row.link,date:row.date_gmt?new Date(row.date_gmt+'Z').toUTCString():''}));
+  } else if(feed.format==='chengpou') {
+    const page=await response.text();
+    for(const match of page.matchAll(/<a\b[^>]*href=["'](\/dailynews\/\d+\.html)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+      const body=match[2];
+      const title=listingText(body.match(/<p\b[^>]*class=["']news-list-tilte["'][^>]*>([\s\S]*?)<\/p>/i)?.[1]);
+      if(!title)continue;
+      const description=listingText(body.match(/<div\b[^>]*class=["']news-list-description["'][^>]*>([\s\S]*?)<\/div>/i)?.[1]).slice(0,260);
+      const day=body.match(/class=["']news-list-date["'][^>]*>\s*(\d{4}-\d{2}-\d{2})/i)?.[1];
+      articles.push({title,url:new URL(match[1],feed.url).href,description,date:day?new Date(day+'T00:00:00+08:00').toUTCString():''});
+    }
   } else {
     const page=await response.text();
     for(const match of page.matchAll(/<a\b[^>]*href=["'](https?:\/\/(?:www\.)?jiemian\.com\/article\/(\d+)\.html)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
