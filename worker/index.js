@@ -1693,7 +1693,7 @@ async function serveExplanation(request,env){
  let input;try{input=JSON.parse(body)}catch{return json({message:'請求格式不正確'},400)}
  const feed=feeds.find(f=>f.id===input.sourceId)||reserveFeeds.find(f=>f.id===input.sourceId);
  let articleUrl;try{articleUrl=new URL(input.url);if(!['http:','https:'].includes(articleUrl.protocol)||articleUrl.href.length>2500)throw Error()}catch{return json({message:'文章網址不正確'},400)}
- if(!feed||feed.lang==='en'||/^zh(?:-|$)/i.test(feed.lang))return json({message:'此來源不需外語編譯'},400);
+ if(!feed||feed.lang==='en'||/^zh(?:-|$)/i.test(String(feed.lang)))return json({message:'此來源不需外語編譯'},400);
  const db=env?.SOURCE_HEALTH;if(!db||!env?.AI)return json({message:'中文解釋服務尚未設定'},503);
  const state=await db.prepare(`SELECT COALESCE((SELECT failures FROM source_health WHERE feed_url=?1),0) AS failures, EXISTS(SELECT 1 FROM source_health WHERE replacement=?1) AS activated`).bind(feed.url).first();
  if(state?.failures>=3||(feed.id>=1000&&!state?.activated))return json({message:'來源目前停用'},410);
@@ -1788,3 +1788,4 @@ export default {
     }});
   }
 };
+
