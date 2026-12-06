@@ -10,12 +10,12 @@ new Function(script);
 assert.ok(html.includes("['智庫報告','▤','think']"));
 assert.ok(html.includes("['付費報導','▣','paid']"));
 const feeds = JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-assert.equal(feeds.length, 160);
+assert.equal(feeds.length, 158);
 assert.equal(feeds.filter(f => f.id < 86).length, 86);
 assert.ok(!feeds.some(f => /taipei\s*times/i.test(f.name)));
 assert.ok(feeds.some(f => f.name === 'PBS News Hour' && f.region === '北美洲' && f.lang === 'en'));
-assert.equal(feeds.filter(f => f.watch === 'taiwan').length, 21);
-assert.equal(feeds.filter(f => f.watch === 'taiwan' && f.search).length, 7);
+assert.equal(feeds.filter(f => f.watch === 'taiwan').length, 20);
+assert.equal(feeds.filter(f => f.watch === 'taiwan' && f.search).length, 6);
 assert.ok(feeds.filter(f => f.search).every(f => f.fallback?.startsWith('https://www.bing.com/news/search?')));
 assert.equal(feeds.filter(f => f.watch === 'f16').length, 4);
 for (const name of ["The War Zone","The Aviationist","Breaking Defense","Air & Space Forces Magazine","Naval News","Defense One","UK Defence Journal"]) {
@@ -117,3 +117,10 @@ try {
   assert.ok((await fallback.text()).includes('Taïwan report'));
 } finally { globalThis.fetch = originalFetch; }
 console.log('Passed: HTML, embedded JavaScript, section buttons, feed allowlist, and 404 routing.');
+
+const cp=feeds.find(f=>f.format==='chengpou');
+assert.ok(cp && cp.lang==='zh-Hant' && cp.country==='澳門');
+const beforeCP=globalThis.fetch;
+globalThis.fetch=async()=>new Response('<a href="/dailynews/123456.html"><p class="news-list-tilte">澳門公布最新公共交通規劃</p><div class="news-list-description">官方新聞列表提供的短摘要。</div><p class="news-list-date">2026-12-06</p></a><a href="/About.html">關於我們</a>');
+try{const result=await worker.fetch(new Request('https://test/api/feed?id='+cp.id));assert.equal(result.status,200);const xml=await result.text();assert.ok(xml.includes('https://www.chengpou.com.mo/dailynews/123456.html'));assert.ok(xml.includes('澳門公布最新公共交通規劃'));assert.ok(!xml.includes('關於我們'));assert.ok(xml.includes('Sat, 05 Dec 2026 16:00:00 GMT'));}finally{globalThis.fetch=beforeCP}
+console.log('Passed: Macao official listing titles, short excerpts and publication dates.');
