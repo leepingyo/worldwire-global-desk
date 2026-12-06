@@ -10,12 +10,12 @@ new Function(script);
 assert.ok(html.includes("['智庫報告','▤','think']"));
 assert.ok(html.includes("['付費報導','▣','paid']"));
 const feeds = JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-assert.equal(feeds.length, 140);
+assert.equal(feeds.length, 160);
 assert.equal(feeds.filter(f => f.id < 86).length, 86);
 assert.ok(!feeds.some(f => /taipei\s*times/i.test(f.name)));
 assert.ok(feeds.some(f => f.name === 'PBS News Hour' && f.region === '北美洲' && f.lang === 'en'));
-assert.equal(feeds.filter(f => f.watch === 'taiwan').length, 19);
-assert.equal(feeds.filter(f => f.watch === 'taiwan' && f.search).length, 6);
+assert.equal(feeds.filter(f => f.watch === 'taiwan').length, 21);
+assert.equal(feeds.filter(f => f.watch === 'taiwan' && f.search).length, 7);
 assert.ok(feeds.filter(f => f.search).every(f => f.fallback?.startsWith('https://www.bing.com/news/search?')));
 assert.equal(feeds.filter(f => f.watch === 'f16').length, 4);
 for (const name of ["The War Zone","The Aviationist","Breaking Defense","Air & Space Forces Magazine","Naval News","Defense One","UK Defence Journal"]) {
@@ -24,7 +24,7 @@ for (const name of ["The War Zone","The Aviationist","Breaking Defense","Air & S
 }
 assert.equal(feeds.filter(f => f.lang === 'ja').length, 8);
 assert.equal(feeds.filter(f => f.lang === 'ko').length, 7);
-assert.equal(feeds.filter(f => f.category === '智庫').length, 29);
+assert.equal(feeds.filter(f => f.category === '智庫').length, 37);
 for (const region of ['亞洲', '歐洲', '非洲', '北美洲', '南美洲', '大洋洲']) {
   const media = new Set(feeds.filter(f => f.region === region && f.category !== '智庫' && !f.watch).map(f => f.publisher));
   assert.ok(media.size >= 6, `${region}: ${media.size} different news outlets`);
