@@ -161,3 +161,9 @@ Q版「小地球記者」是本專案原創 SVG，使用於品牌與 favicon；�
 官方來源依據與連線驗證限制見 [研究筆記](research/source-expansion-2026-12-06.md)。新增檢查：`node scripts/check-explanations.mjs`。
 
 供稿限制：正式站驗證時，CGD與正報回傳403，來源目錄如實顯示，沿用連續三次失敗停用機制；不繞過來源限制。其他新增RSS可讀，是否有入選文章仍依關鍵字及供稿批次而定。
+
+## 2026-12-14：版面與AI科技擴充
+
+取消左側欄，導覽移至橫向頁首；中間分類卡片放大，藍橙綠配色、黑色2px搜尋框，保留手機版排列。綜合分類按鈕改為AI與科技，科技不再併入醫療健康。新增ScienceDaily科技及科學、MIT人工智慧、MIT資訊工程、MIT研究、arXiv cs.AI及cs.LG，共165基礎來源、40研究頻道。官方目錄：https://www.sciencedaily.com/newsfeeds.htm 、https://news.mit.edu/rss 、https://info.arxiv.org/help/rss.html 。
+
+研究篩選擴及全球AI、新科技，不再只限台灣、中國、亞太；相關報告、預測與研究論文可進智庫區，保留來源性質標記。趨勢只採英文、繁簡中文來源，並排除日韓文字標題。頭條改選最近24小時最新8則不重複報導，最多36個英文新聞來源，三小時更新；不足8則如實顯示。沿用一批AI編譯，使用新headline_batches_v2表啟用八則規則，保留舊表供回復。RSS及來源存取限制仍無法保證所有網路文章皆收齊。
