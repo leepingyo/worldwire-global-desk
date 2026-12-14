@@ -12,9 +12,9 @@ const realFetch=globalThis.fetch;
 function item(title,date,id){return '<item><title>'+title+'</title><description>Latest public announcement</description><link>https://example.org/'+id+'</link>'+(date?'<pubDate>'+new Date(date).toUTCString()+'</pubDate>':'')+'</item>'}
 globalThis.fetch=async url=>{
   const hostname=new URL(url).hostname;
-  const date=mode==='old'?now-7200000:mode==='future'?now+60000:now-1800000;
+  const date=mode==='old'?now-90000000:mode==='future'?now+60000:now-1800000;
   const title=hostname.includes('bbci')?(String(url).includes('business')?'Central bank announces interest rate decision':String(url).includes('technology')?'New semiconductor technology policy':'President announces election policy'):hostname.includes('channelnewsasia')?'Singapore announces major regional policy':'Taiwan military defense policy announcement';
-  return new Response('<rss><channel>'+item(title,date,encodeURIComponent(url))+item('Unknown date',0,'missing')+item('Too old',now-3600001,'old')+item('Future military',now+1000,'future')+'</channel></rss>');
+  return new Response('<rss><channel>'+item(title+" "+hostname,date,encodeURIComponent(url))+item('Unknown date',0,'missing')+item('Too old',now-86400001,'old')+item('Future military',now+172800000,'future')+'</channel></rss>');
 };
 const read=async()=> (await worker.fetch(new Request('https://test/api/headlines'),env)).json();
 try{
@@ -24,8 +24,8 @@ try{
   await worker.scheduled({cron:'*/15 * * * *',scheduledTime:now},env);
   const first=await read();
   assert.equal(first.state,'ready');assert.equal(first.generatedAt,now);assert.equal(first.nextUpdateAt,now+10800000);
-  assert.equal(first.headlines.length,5);assert.equal(new Set(first.headlines.map(x=>x.originalTitle)).size,5);
-  for(const a of first.headlines)assert.ok(a.publishedAt>=now-3600000&&a.publishedAt<=now);
+  assert.equal(first.headlines.length,8);assert.equal(new Set(first.headlines.map(x=>x.originalTitle)).size,8);
+  for(const a of first.headlines)assert.ok(a.publishedAt>=now-86400000&&a.publishedAt<=now);
   assert.ok(selected.every(a=>!['Unknown date','Too old','Future military'].includes(a.title)));
   await Promise.all([worker.scheduled({cron:'*/15 * * * *',scheduledTime:now+900000},env),worker.scheduled({cron:'*/15 * * * *',scheduledTime:now+900000},env)]);
   assert.equal(aiCalls,1,'same batch cannot regenerate');
@@ -41,5 +41,7 @@ try{
   const callsAfterLimit=aiCalls;
   await worker.scheduled({cron:'*/15 * * * *',scheduledTime:next+2700000},env);
   assert.equal(aiCalls,callsAfterLimit,'failed batch has a retry cap');
-  console.log('Verified: one-hour window, five categories, dedup, three-hour lock, retry cap, stale exclusion, AI failure, missing bindings and SVG route.');
+  console.log('Verified: 24-hour window, eight latest headlines, dedup, three-hour lock, retry cap, stale exclusion, AI failure, missing bindings and SVG route.');
 } finally {globalThis.fetch=realFetch;sqlite.close()}
+
+
