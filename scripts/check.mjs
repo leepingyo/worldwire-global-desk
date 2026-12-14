@@ -10,7 +10,7 @@ new Function(script);
 assert.ok(html.includes("['智庫報告','▤','think']"));
 assert.ok(html.includes("['付費報導','▣','paid']"));
 const feeds = JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-assert.equal(feeds.length, 158);
+assert.equal(feeds.length, 165);
 assert.equal(feeds.filter(f => f.id < 86).length, 86);
 assert.ok(!feeds.some(f => /taipei\s*times/i.test(f.name)));
 assert.ok(feeds.some(f => f.name === 'PBS News Hour' && f.region === '北美洲' && f.lang === 'en'));
@@ -24,7 +24,7 @@ for (const name of ["The War Zone","The Aviationist","Breaking Defense","Air & S
 }
 assert.equal(feeds.filter(f => f.lang === 'ja').length, 8);
 assert.equal(feeds.filter(f => f.lang === 'ko').length, 7);
-assert.equal(feeds.filter(f => f.category === '智庫').length, 37);
+assert.equal(feeds.filter(f => f.category === '智庫').length, 40);
 for (const region of ['亞洲', '歐洲', '非洲', '北美洲', '南美洲', '大洋洲']) {
   const media = new Set(feeds.filter(f => f.region === region && f.category !== '智庫' && !f.watch).map(f => f.publisher));
   assert.ok(media.size >= 6, `${region}: ${media.size} different news outlets`);
@@ -40,10 +40,10 @@ for (const country of ['新加坡','馬來西亞','越南','泰國','緬甸','�
 assert.ok(feeds.some(f=>f.country==='澳門'&&f.watch==='china'));
 assert.ok(feeds.some(f=>f.format==='jiemian'&&f.lang==='zh'));
 assert.ok(feeds.some(f=>f.format==='brookings'));
-const categorySource = script.slice(script.indexOf('function isExcludedArticle('), script.indexOf('function parse('));
+const categorySource = script.slice(script.indexOf('function isTech('), script.indexOf('function parse('));
 const classify = new Function(categorySource + '; return category;')();
 for (const [title, expected] of [
-  ['半導体メーカーが新技術を発表', '醫療與健康'],
+  ['半導体メーカーが新技術を発表', 'AI與科技'],
   ['韓国の大統領選挙が始まる', '政治與經濟'],
   ['정부, 새로운 경제 정책 발표', '政治與經濟'],
   ['백신 임상 시험 시작', '醫療與健康'],
@@ -124,3 +124,10 @@ const beforeCP=globalThis.fetch;
 globalThis.fetch=async()=>new Response('<a href="/dailynews/123456.html"><p class="news-list-tilte">澳門公布最新公共交通規劃</p><div class="news-list-description">官方新聞列表提供的短摘要。</div><p class="news-list-date">2026-12-06</p></a><a href="/About.html">關於我們</a>');
 try{const result=await worker.fetch(new Request('https://test/api/feed?id='+cp.id));assert.equal(result.status,200);const xml=await result.text();assert.ok(xml.includes('https://www.chengpou.com.mo/dailynews/123456.html'));assert.ok(xml.includes('澳門公布最新公共交通規劃'));assert.ok(!xml.includes('關於我們'));assert.ok(xml.includes('Sat, 05 Dec 2026 16:00:00 GMT'));}finally{globalThis.fetch=beforeCP}
 console.log('Passed: Macao official listing titles, short excerpts and publication dates.');
+
+const extraHelpers=new Function(script.slice(script.indexOf('function isTech'),script.indexOf('function parse'))+';return {isTech,isResearchArticle,buildNewsTrends}')();
+assert.ok(extraHelpers.isTech('New quantum computing science discovery'));
+assert.ok(extraHelpers.isResearchArticle({title:'AI forecast report for 2030',desc:'',f:{}}));
+assert.ok(!extraHelpers.isResearchArticle({title:'Football match report',desc:'',f:{}}));
+assert.ok(!extraHelpers.buildNewsTrends([{title:'China Taiwan',date:Date.now()-1000,f:{lang:'ja',name:'A'}},{title:'China policy',date:Date.now()-1000,f:{lang:'ja',name:'B'}}]).length);
+assert.ok(html.includes('border:2px solid #111'));assert.ok(!html.includes('<aside>'));
