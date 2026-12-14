@@ -6,7 +6,7 @@ const sqlite=new DatabaseSync(':memory:');sqlite.exec(await readFile(new URL('..
 const db={prepare(sql){const statement=sqlite.prepare(sql);let params={};const args=()=>Object.keys(params).length?[params]:[];return {bind(...v){params=Object.fromEntries(v.map((x,i)=>[String(i+1),x]));return this},async all(){return {results:statement.all(...args())}},async first(){return statement.get(...args())},async run(){return {meta:statement.run(...args())}}}}};
 const html=await (await worker.fetch(new Request('https://test/'))).text();const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const feeds=JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-const helper=script.slice(script.indexOf('function isExcludedArticle'),script.indexOf('function parse'));
+const helper=script.slice(script.indexOf('function isTech'),script.indexOf('function parse'));
 const {isSocialArticle,sectionAllowsArticle,isTaiwan}=new Function(helper+';return {isSocialArticle,sectionAllowsArticle,isTaiwan}')();
 for(const url of ['https://x.com/news/status/1','https://www.instagram.com/p/1','https://threads.net/@test/post/1','https://weibo.com/123','https://www.youtube.com/watch?v=1','https://www.bing.com/news?url=https%253A%252F%252Freddit.com%252Fr%252Fworldnews']){const a={url,title:'Taiwan news',desc:'',f:{lang:'en'}};assert.ok(isSocialArticle(a),url);assert.ok(!sectionAllowsArticle(a,'taiwan'))}
 assert.ok(!isSocialArticle({url:'https://x.com.example.org/news',f:{}}));
@@ -31,3 +31,4 @@ try{
  sqlite.prepare('DELETE FROM article_explanations').run();sqlite.prepare('DELETE FROM explanation_budget').run();env.AI.run=async()=>{calls++;throw Error('AI failed')};assert.equal((await worker.fetch(req(),env)).status,503);assert.equal((await worker.fetch(req(),env)).status,429);assert.equal(calls,2);
 }finally{globalThis.fetch=originalFetch;sqlite.close()}
 console.log('Passed: social exclusion, Lithuanian inflections, source-validated explanations, cache, daily budget and failure cooldown.');
+
