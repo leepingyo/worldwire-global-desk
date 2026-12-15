@@ -173,3 +173,5 @@ Q版「小地球記者」是本專案原創 SVG，使用於品牌與 favicon；�
 AI與科技改為獨立專區，包含新聞、學術論文、AI與新科技研究，以及研究來源的預測／前瞻報告；即使同時提及台灣、亞太，也優先進AI與科技而不重複出現在智庫區。付費標記保留。智庫區限兩岸關係、亞太軍事、印太與區域安全相關研究，擴充日本、韓半島、菲律賓、澳洲、ASEAN、AUKUS、Quad及島鏈關鍵字。
 
 新增RSIS官方出版品RSS（https://rsis.edu.sg/rss-2/）、CSIS官方分析列表（https://www.csis.org/analysis）、NBR官方出版列表（https://www.nbr.org/publications/）。列表只擷取標題與原文連結，不抓全文，不推測日期；如遭來源限制會如實顯示。原有研究來源保留，共168個基礎來源、43個研究來源。分類按題名與RSS短摘錄自動判斷，有關鍵字辨識限制。
+
+補充：新增Jamestown Foundation與CSIS ChinaPower官方RSS候選，共170基礎來源、45研究頻道。正式站首輪RSIS回400、CSIS/NBR回403，保留真實失敗狀態並沿用三次失敗停用機制，不以繞過限制的方式抓取。擴充chip/chips、semiconductor詞形及biotechnology，避免晶片研究漏留在智庫區。
