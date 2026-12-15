@@ -10,7 +10,7 @@ new Function(script);
 assert.ok(html.includes("['智庫報告','▤','think']"));
 assert.ok(html.includes("['付費報導','▣','paid']"));
 const feeds = JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-assert.equal(feeds.length, 168);
+assert.equal(feeds.length, 170);
 assert.equal(feeds.filter(f => f.id < 86).length, 86);
 assert.ok(!feeds.some(f => /taipei\s*times/i.test(f.name)));
 assert.ok(feeds.some(f => f.name === 'PBS News Hour' && f.region === '北美洲' && f.lang === 'en'));
@@ -24,7 +24,7 @@ for (const name of ["The War Zone","The Aviationist","Breaking Defense","Air & S
 }
 assert.equal(feeds.filter(f => f.lang === 'ja').length, 8);
 assert.equal(feeds.filter(f => f.lang === 'ko').length, 7);
-assert.equal(feeds.filter(f => f.category === '智庫').length, 43);
+assert.equal(feeds.filter(f => f.category === '智庫').length, 45);
 for (const region of ['亞洲', '歐洲', '非洲', '北美洲', '南美洲', '大洋洲']) {
   const media = new Set(feeds.filter(f => f.region === region && f.category !== '智庫' && !f.watch).map(f => f.publisher));
   assert.ok(media.size >= 6, `${region}: ${media.size} different news outlets`);
@@ -136,3 +136,5 @@ const routing=new Function(categorySource+';return {sectionAllowsArticle,isRegio
 for(const title of ['AI policy research report','New quantum computing research','Indo-Pacific forecast 2030']){const a={title,desc:'',f:{category:'智庫',lang:'en'}};assert.ok(routing.sectionAllowsArticle(a,'tech'));assert.ok(!routing.sectionAllowsArticle(a,'think'));}
 for(const title of ['Taiwan Strait deterrence and cross-strait relations','Japan naval strategy in the western Pacific','AUKUS defense cooperation']){const a={title,desc:'',f:{category:'智庫',lang:'en'}};assert.ok(routing.sectionAllowsArticle(a,'think'));assert.ok(!routing.sectionAllowsArticle(a,'tech'));}
 assert.ok(!routing.sectionAllowsArticle({title:'European farming policy',desc:'',f:{category:'智庫'}},'think'));
+
+assert.ok(routing.sectionAllowsArticle({title:'How Taiwan Built the World’s Chip Powerhouse',desc:'',f:{category:'智庫'}},'tech'));
