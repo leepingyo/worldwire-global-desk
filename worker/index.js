@@ -1118,6 +1118,34 @@ const trackingFeeds=[
     "paid": false,
     "publisher": "NBR Research",
     "organizationType": "非營利智庫・亞洲政策研究"
+  },
+  {
+    "name": "Jamestown Foundation",
+    "url": "https://jamestown.org/feed/",
+    "country": "美國",
+    "region": "北美洲",
+    "lang": "en",
+    "category": "智庫",
+    "watch": "",
+    "search": false,
+    "fallback": "",
+    "paid": false,
+    "publisher": "Jamestown Foundation",
+    "organizationType": "非營利智庫・區域安全分析"
+  },
+  {
+    "name": "CSIS ChinaPower",
+    "url": "https://chinapower.csis.org/feed/",
+    "country": "美國",
+    "region": "北美洲",
+    "lang": "en",
+    "category": "智庫",
+    "watch": "",
+    "search": false,
+    "fallback": "",
+    "paid": false,
+    "publisher": "CSIS ChinaPower",
+    "organizationType": "非營利智庫・區域安全分析"
   }
 ];
 const feeds = [
@@ -1434,7 +1462,7 @@ let loadedSources=0,totalSources=0,pendingNews=null;let items=[],status={},view=
 const $=id=>document.getElementById(id);const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plain=s=>{const doc=new DOMParser().parseFromString(s||'','text/html');return doc.body.textContent.replace(/\\s+/g,' ').trim()};
 const safe=u=>{try{const v=new URL(u);return ['https:','http:'].includes(v.protocol)?v.href:''}catch{return ''}};
-function isTech(t){return /\\b(?:AI|artificial intelligence|machine learning|deep learning|LLM|GPT|generative|technology|semiconductor|quantum|robotics|science|scientific|astronomy|physics|computing|neural|software|cybersecurity)\\b|人工智[慧能]|科技|科學|科学|晶片|芯片|半導[體体]|量子|機器學習|机器学习|人工知能|인공지능|기술/i.test(t)}
+function isTech(t){return /\\b(?:AI|artificial intelligence|machine learning|deep learning|LLM|GPT|generative|technolog\\w*|semiconductor\\w*|chips?|biotech\\w*|quantum|robot\\w*|science|scientific|astronomy|physics|computing|neural|software|cybersecurity)\\b|人工智[慧能]|科技|科學|科学|晶片|芯片|半導[體体]|量子|機器學習|机器学习|人工知能|인공지능|기술/i.test(t)}
 function isResearchArticle(a){return a.f?.category==='智庫'||isTech(a.title+' '+a.desc)&&/\\b(?:report|outlook|forecast|working paper|research paper|white paper|policy brief)\\b|研究報告|研究报告|預測報告|预测报告|白皮[書书]/i.test(a.title+' '+a.desc)}
 function isTechArticle(a){const text=a.title+' '+a.desc;return ['科技','AI與科技'].includes(a.f?.category)||isTech(text)||isResearchArticle(a)&&/\\b(?:forecast|foresight|prediction|outlook|future scenarios)\\b|預測|预测|前瞻報告|前瞻报告/i.test(text)}
 function isRegionalResearch(a){return isResearchArticle(a)&&!isTechArticle(a)&&/taiwan|china|chinese|cross[ -]?strait|indo[ -]?pacific|asia[ -]?pacific|east asia|south china sea|east china sea|first island chain|second island chain|western pacific|asean|japan|korea|philippines|australia|aukus|quad|台灣|臺灣|台湾|兩岸|两岸|台海|印太|亞太|亚太|南海|東海|中国|中國/i.test(a.title+' '+a.desc)}
