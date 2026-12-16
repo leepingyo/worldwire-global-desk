@@ -24,6 +24,8 @@ article('Election will take place on January 5, 2030'),
 article('Election will take place on January 5, 2027','',{date:now-40*86400000}),
 article('Summit will start on January 5','',{url:'javascript:alert(1)'})
 ];
+input.push(article('国台办回应两岸问题','中新网北京12月16日电 国台办举行发布会。',{date:now}));
+input.push(article('Asiana Airlines to end journey with final flight','The final flight will start on December 20, 2026'));
 const events=calendarExtractEvents(input,now);assert.equal(events.length,5,JSON.stringify(events));
 assert.ok(events.find(e=>e.day==='2027-01-12'&&e.kind==='meeting'));
 assert.ok(events.find(e=>e.day==='2026-12-20'&&e.kind==='sport'));
@@ -34,3 +36,4 @@ assert.equal(calendarExtractEvents([input[0],input[0]],now).length,1);
 assert.equal(calendarDates('31 February 2027','2026-12-16').length,0);
 assert.ok(html.includes('EDITORIAL CALENDAR'));assert.ok(script.includes('refreshCalendarEvents(items)'));
 console.log('Passed: Taipei midnight, lunar dates, official compensatory holidays, event dates, cancellation, stale articles, rollover, source links and deduplication.');
+
