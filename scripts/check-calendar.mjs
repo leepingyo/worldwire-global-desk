@@ -26,6 +26,7 @@ article('Summit will start on January 5','',{url:'javascript:alert(1)'})
 ];
 input.push(article('国台办回应两岸问题','中新网北京12月16日电 国台办举行发布会。',{date:now}));
 input.push(article('Asiana Airlines to end journey with final flight','The final flight will start on December 20, 2026'));
+input.push(article('国台办回应两岸问题','中新网12月16日电 12月16日，国台办举行例行新闻发布会。',{date:now}));
 const events=calendarExtractEvents(input,now);assert.equal(events.length,5,JSON.stringify(events));
 assert.ok(events.find(e=>e.day==='2027-01-12'&&e.kind==='meeting'));
 assert.ok(events.find(e=>e.day==='2026-12-20'&&e.kind==='sport'));
