@@ -189,4 +189,5 @@ Node ICU78.3對2027-02-06顯示臘月三十，與官方春節日不符，因此2
 台灣專區改為優先外國本地媒體：台灣媒體來源以媒體名稱及來源／文章網址（含編碼轉址）排除，包含中央社／Focus Taiwan、TaiwanPlus、Taipei Times、央廣／Rti、Taiwan News、Taiwan Today 及常見台灣媒體外語站。保留新加坡 CNA（channelnewsasia.com）；僅在文章標題提到台灣媒體不構成來源排除。
 西文搜尋及專區分類聚焦邦交、中國立場、兩岸政治／安全關係，另有巴拉圭（ABC Color、Última Hora、La Nación、Hoy）及瓜地馬拉（Prensa Libre、La Hora、Soy502、Emisoras Unidas）本地媒體索引。越南文、印尼文保留廣泛追蹤，分別新增移工、貿易頻道，並以本地媒體來源網址核對；立陶宛保留 LRT 官方 RSS，新增 LRT／Delfi／15min／Lrytas／Verslo žinios 本地媒體索引及 Taivaniečių／Taipėjaus 等詞形。既有來源 ID 保持不變，追加 7 個頻道，共 177 個基礎來源、27 個台灣追蹤頻道（13 個搜尋頻道）。沿用去重、非英文簡單中文解釋、來源失敗停用與週檢機制。
 新增驗證：`node scripts/check-taiwan.mjs`。7 個新增 Google News RSS 均實測 HTTP 200，來源標籤確認為當地媒體；索引收錄及來源限制仍可能造成延遲、缺漏。
+實站修正：Cloudflare 執行端對 Google News 可能無法連線，改以精簡的 Bing RSS 備援查詢維持收錄；本地媒體核對支援 Bing 公開 apiclick 轉址內的原始網址，不需額外請求轉址目的地。保留完整 Google 主查詢、前端來源名單及台灣媒體排除規則。
 
