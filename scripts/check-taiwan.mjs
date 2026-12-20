@@ -3,7 +3,7 @@ import worker from '../worker/index.js';
 const html=await(await worker.fetch(new Request('https://test/'))).text();
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);
 const feeds=JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-const {sectionAllowsArticle,isTaiwanDomesticArticle,isTaiwan}=new Function(script.slice(script.indexOf('function isTech'),script.indexOf('function parse'))+';return {sectionAllowsArticle,isTaiwanDomesticArticle,isTaiwan}')();
+const {sectionAllowsArticle,isTaiwanDomesticArticle,isTaiwan,matchesPublisher}=new Function(script.slice(script.indexOf('function isTech'),script.indexOf('function parse'))+';return {sectionAllowsArticle,isTaiwanDomesticArticle,isTaiwan,matchesPublisher}')();
 const article=(extra={})=>({title:'Taiwan policy news',desc:'',url:'https://news.google.com/rss/articles/example',f:{lang:'en',name:'Foreign Media'},...extra});
 for(const domain of ['focustaiwan.tw','www.cna.com.tw','www.taiwanplus.com','www.taipeitimes.com','en.rti.org.tw','id.rti.org.tw','es.rti.org.tw','www.taiwannews.com.tw','taiwantoday.tw','taiwaninfo.nat.gov.tw']){
  for(const a of [article({url:'https://'+domain+'/news'}),article({publisherUrl:'https://'+domain}),article({url:'https://www.bing.com/news?url='+encodeURIComponent(encodeURIComponent('https://'+domain+'/news'))})]){assert.ok(isTaiwanDomesticArticle(a),domain);assert.ok(!sectionAllowsArticle(a,'taiwan'),domain)}
@@ -20,4 +20,6 @@ for(const lang of ['vi','id'])for(const topic of ['migrant','trade']){const f=fe
 for(const country of ['立陶宛','巴拉圭','瓜地馬拉']){const f=feeds.find(f=>f.search&&f.country===country);assert.ok(f&&f.requiredDomains.length>=4,country);}
 assert.ok(feeds.filter(f=>f.watch==='taiwan'&&f.search).every(f=>!new URL(f.url).searchParams.get('q').includes('site:facebook.com OR')));
 console.log('Passed: Taiwan publisher exclusions, encoded redirects, Singapore CNA, Spanish political scope, Lithuanian forms and seven local-media search channels.');
+
+for(const domain of ['prensalibre.com','abc.com.py','15min.lt','antaranews.com','vnexpress.net']){const url='https://www.bing.com/news/apiclick.aspx?url='+encodeURIComponent(encodeURIComponent('https://www.'+domain+'/news'));assert.ok(matchesPublisher(article({url}),domain),domain);assert.ok(!matchesPublisher(article({url:'https://'+domain+'.example.org/news'}),domain));}
 
