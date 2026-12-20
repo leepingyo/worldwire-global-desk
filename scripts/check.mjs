@@ -10,12 +10,12 @@ new Function(script);
 assert.ok(html.includes("['智庫報告','▤','think']"));
 assert.ok(html.includes("['付費報導','▣','paid']"));
 const feeds = JSON.parse(script.match(/const feeds=(\[.*?\]);/s)[1]);
-assert.equal(feeds.length, 170);
+assert.equal(feeds.length, 177);
 assert.equal(feeds.filter(f => f.id < 86).length, 86);
 assert.ok(!feeds.some(f => /taipei\s*times/i.test(f.name)));
 assert.ok(feeds.some(f => f.name === 'PBS News Hour' && f.region === '北美洲' && f.lang === 'en'));
-assert.equal(feeds.filter(f => f.watch === 'taiwan').length, 20);
-assert.equal(feeds.filter(f => f.watch === 'taiwan' && f.search).length, 6);
+assert.equal(feeds.filter(f => f.watch === 'taiwan').length, 27);
+assert.equal(feeds.filter(f => f.watch === 'taiwan' && f.search).length, 13);
 assert.ok(feeds.filter(f => f.search).every(f => f.fallback?.startsWith('https://www.bing.com/news/search?')));
 assert.equal(feeds.filter(f => f.watch === 'f16').length, 4);
 for (const name of ["The War Zone","The Aviationist","Breaking Defense","Air & Space Forces Magazine","Naval News","Defense One","UK Defence Journal"]) {
@@ -138,3 +138,4 @@ for(const title of ['Taiwan Strait deterrence and cross-strait relations','Japan
 assert.ok(!routing.sectionAllowsArticle({title:'European farming policy',desc:'',f:{category:'智庫'}},'think'));
 
 assert.ok(routing.sectionAllowsArticle({title:'How Taiwan Built the World’s Chip Powerhouse',desc:'',f:{category:'智庫'}},'tech'));
+
