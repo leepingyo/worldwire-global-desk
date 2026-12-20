@@ -2,7 +2,7 @@ const worldwireLogo="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" hei
 const trackingFeeds=[
   {
     "name": "台灣・印尼文",
-    "url": "https://news.google.com/rss/search?q=Taiwan+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=id&gl=ID&ceid=ID%3Aid",
+    "url": "https://news.google.com/rss/search?q=%28Taiwan%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com+%28site%3Aantaranews.com+OR+site%3Akompas.com+OR+site%3Adetik.com+OR+site%3Atempo.co+OR+site%3Acnnindonesia.com%29&hl=id&gl=ID&ceid=ID%3Aid",
     "lang": "id",
     "watch": "taiwan",
     "search": true,
@@ -11,11 +11,18 @@ const trackingFeeds=[
     "category": "",
     "paid": false,
     "publisher": "台灣・印尼文",
-    "fallback": "https://www.bing.com/news/search?q=Taiwan+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&mkt=id-ID"
+    "fallback": "https://www.bing.com/news/search?q=%28Taiwan%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com+%28site%3Aantaranews.com+OR+site%3Akompas.com+OR+site%3Adetik.com+OR+site%3Atempo.co+OR+site%3Acnnindonesia.com%29&format=rss&mkt=id-ID",
+    "requiredDomains": [
+      "antaranews.com",
+      "kompas.com",
+      "detik.com",
+      "tempo.co",
+      "cnnindonesia.com"
+    ]
   },
   {
     "name": "台灣・西班牙文",
-    "url": "https://news.google.com/rss/search?q=%22Taiw%C3%A1n%22+OR+%22Taiwan%22+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=es&gl=ES&ceid=ES%3Aes",
+    "url": "https://news.google.com/rss/search?q=%28Taiw%C3%A1n+OR+Taiwan%29+%28China+OR+Pek%C3%ADn+OR+%22relaciones+diplom%C3%A1ticas%22+OR+%22relaciones+bilaterales%22+OR+aliados+OR+estrecho+OR+Paraguay+OR+Guatemala%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&hl=es&gl=ES&ceid=ES%3Aes",
     "lang": "es",
     "watch": "taiwan",
     "search": true,
@@ -24,11 +31,11 @@ const trackingFeeds=[
     "category": "",
     "paid": false,
     "publisher": "台灣・西班牙文",
-    "fallback": "https://www.bing.com/news/search?q=Taiw%C3%A1n+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&mkt=es-ES"
+    "fallback": "https://www.bing.com/news/search?q=%28Taiw%C3%A1n+OR+Taiwan%29+%28China+OR+Pek%C3%ADn+OR+%22relaciones+diplom%C3%A1ticas%22+OR+%22relaciones+bilaterales%22+OR+aliados+OR+estrecho+OR+Paraguay+OR+Guatemala%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&format=rss&mkt=es-ES"
   },
   {
     "name": "台灣・法文",
-    "url": "https://news.google.com/rss/search?q=%22Ta%C3%AFwan%22+OR+%22Taiwan%22+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=fr-FR&gl=FR&ceid=FR%3Afr",
+    "url": "https://news.google.com/rss/search?q=%28%22Ta%C3%AFwan%22+OR+%22Taiwan%22%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&hl=fr-FR&gl=FR&ceid=FR%3Afr",
     "lang": "fr",
     "watch": "taiwan",
     "search": true,
@@ -37,11 +44,11 @@ const trackingFeeds=[
     "category": "",
     "paid": false,
     "publisher": "台灣・法文",
-    "fallback": "https://www.bing.com/news/search?q=Ta%C3%AFwan+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&mkt=fr-FR"
+    "fallback": "https://www.bing.com/news/search?q=%28Ta%C3%AFwan%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&format=rss&mkt=fr-FR"
   },
   {
     "name": "台灣・泰文",
-    "url": "https://news.google.com/rss/search?q=%E0%B9%84%E0%B8%95%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%99+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=th&gl=TH&ceid=TH%3Ath",
+    "url": "https://news.google.com/rss/search?q=%28%E0%B9%84%E0%B8%95%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%99%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&hl=th&gl=TH&ceid=TH%3Ath",
     "lang": "th",
     "watch": "taiwan",
     "search": true,
@@ -50,11 +57,11 @@ const trackingFeeds=[
     "category": "",
     "paid": false,
     "publisher": "台灣・泰文",
-    "fallback": "https://www.bing.com/news/search?q=%E0%B9%84%E0%B8%95%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%99+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&mkt=th-TH"
+    "fallback": "https://www.bing.com/news/search?q=%28%E0%B9%84%E0%B8%95%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%99%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&format=rss&mkt=th-TH"
   },
   {
     "name": "台灣・越南文",
-    "url": "https://news.google.com/rss/search?q=%22%C4%90%C3%A0i+Loan%22+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=vi&gl=VN&ceid=VN%3Avi",
+    "url": "https://news.google.com/rss/search?q=%28%22%C4%90%C3%A0i+Loan%22%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com+%28site%3Avnexpress.net+OR+site%3Atuoitre.vn+OR+site%3Athanhnien.vn+OR+site%3Avietnamnet.vn+OR+site%3Adantri.com.vn+OR+site%3Avietnamplus.vn%29&hl=vi&gl=VN&ceid=VN%3Avi",
     "lang": "vi",
     "watch": "taiwan",
     "search": true,
@@ -63,11 +70,19 @@ const trackingFeeds=[
     "category": "",
     "paid": false,
     "publisher": "台灣・越南文",
-    "fallback": "https://www.bing.com/news/search?q=%C4%90%C3%A0i+Loan+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&mkt=vi-VN"
+    "fallback": "https://www.bing.com/news/search?q=%28%C4%90%C3%A0i+Loan%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com+%28site%3Avnexpress.net+OR+site%3Atuoitre.vn+OR+site%3Athanhnien.vn+OR+site%3Avietnamnet.vn+OR+site%3Adantri.com.vn+OR+site%3Avietnamplus.vn%29&format=rss&mkt=vi-VN",
+    "requiredDomains": [
+      "vnexpress.net",
+      "tuoitre.vn",
+      "thanhnien.vn",
+      "vietnamnet.vn",
+      "dantri.com.vn",
+      "vietnamplus.vn"
+    ]
   },
   {
     "name": "台灣・德文",
-    "url": "https://news.google.com/rss/search?q=Taiwan+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&hl=de&gl=DE&ceid=DE%3Ade",
+    "url": "https://news.google.com/rss/search?q=%28Taiwan%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&hl=de&gl=DE&ceid=DE%3Ade",
     "lang": "de",
     "watch": "taiwan",
     "search": true,
@@ -76,7 +91,7 @@ const trackingFeeds=[
     "category": "",
     "paid": false,
     "publisher": "台灣・德文",
-    "fallback": "https://www.bing.com/news/search?q=Taiwan+-site%3Ataipeitimes.com+-site%3Afacebook.com+-site%3Afb.com+-site%3Afb.watch+-site%3Afb.me+-site%3Ainstagram.com+-site%3Athreads.net+-site%3Athreads.com+-site%3Atwitter.com+-site%3Ax.com+-site%3Areddit.com+-site%3Atiktok.com+-site%3Ayoutube.com+-site%3Aweibo.com+-site%3Axiaohongshu.com+-site%3Abilibili.com+-site%3Aptt.cc+-site%3Adcard.tw&format=rss&mkt=de-DE"
+    "fallback": "https://www.bing.com/news/search?q=%28Taiwan%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw+-site%3Afacebook.com+-site%3Ayoutube.com+-site%3Ax.com&format=rss&mkt=de-DE"
   },
   {
     "name": "F-16・印度英文",
@@ -1146,6 +1161,202 @@ const trackingFeeds=[
     "paid": false,
     "publisher": "CSIS ChinaPower",
     "organizationType": "非營利智庫・區域安全分析"
+  },
+  {
+    "name": "台灣・越南移工",
+    "lang": "vi",
+    "country": "越南",
+    "region": "亞洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・越南移工",
+    "requiredDomains": [
+      "vnexpress.net",
+      "tuoitre.vn",
+      "thanhnien.vn",
+      "vietnamnet.vn",
+      "dantri.com.vn",
+      "vietnamplus.vn"
+    ],
+    "taiwanTopic": "migrant",
+    "url": "https://news.google.com/rss/search?q=%22%C4%90%C3%A0i+Loan%22+%28%22lao+%C4%91%E1%BB%99ng%22+OR+%22xu%E1%BA%A5t+kh%E1%BA%A9u+lao+%C4%91%E1%BB%99ng%22+OR+%22di+c%C6%B0%22+OR+%22ti%E1%BB%81n+l%C6%B0%C6%A1ng%22+OR+%22m%C3%B4i+gi%E1%BB%9Bi%22%29+%28site%3Avnexpress.net+OR+site%3Atuoitre.vn+OR+site%3Athanhnien.vn+OR+site%3Avietnamnet.vn+OR+site%3Adantri.com.vn+OR+site%3Avietnamplus.vn%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=vi&gl=VN&ceid=VN%3Avi",
+    "fallback": "https://www.bing.com/news/search?q=%22%C4%90%C3%A0i+Loan%22+%28%22lao+%C4%91%E1%BB%99ng%22+OR+%22xu%E1%BA%A5t+kh%E1%BA%A9u+lao+%C4%91%E1%BB%99ng%22+OR+%22di+c%C6%B0%22+OR+%22ti%E1%BB%81n+l%C6%B0%C6%A1ng%22+OR+%22m%C3%B4i+gi%E1%BB%9Bi%22%29+%28site%3Avnexpress.net+OR+site%3Atuoitre.vn+OR+site%3Athanhnien.vn+OR+site%3Avietnamnet.vn+OR+site%3Adantri.com.vn+OR+site%3Avietnamplus.vn%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=vi-VN",
+    "sourceEvidence": [
+      "https://vnexpress.net",
+      "https://tuoitre.vn",
+      "https://thanhnien.vn",
+      "https://vietnamnet.vn",
+      "https://dantri.com.vn",
+      "https://vietnamplus.vn"
+    ]
+  },
+  {
+    "name": "台灣・越南貿易",
+    "lang": "vi",
+    "country": "越南",
+    "region": "亞洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・越南貿易",
+    "requiredDomains": [
+      "vnexpress.net",
+      "tuoitre.vn",
+      "thanhnien.vn",
+      "vietnamnet.vn",
+      "dantri.com.vn",
+      "vietnamplus.vn"
+    ],
+    "taiwanTopic": "trade",
+    "url": "https://news.google.com/rss/search?q=%22%C4%90%C3%A0i+Loan%22+%28%22th%C6%B0%C6%A1ng+m%E1%BA%A1i%22+OR+%22xu%E1%BA%A5t+kh%E1%BA%A9u%22+OR+%22nh%E1%BA%ADp+kh%E1%BA%A9u%22+OR+%22%C4%91%E1%BA%A7u+t%C6%B0%22+OR+%22chu%E1%BB%97i+cung+%E1%BB%A9ng%22%29+%28site%3Avnexpress.net+OR+site%3Atuoitre.vn+OR+site%3Athanhnien.vn+OR+site%3Avietnamnet.vn+OR+site%3Adantri.com.vn+OR+site%3Avietnamplus.vn%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=vi&gl=VN&ceid=VN%3Avi",
+    "fallback": "https://www.bing.com/news/search?q=%22%C4%90%C3%A0i+Loan%22+%28%22th%C6%B0%C6%A1ng+m%E1%BA%A1i%22+OR+%22xu%E1%BA%A5t+kh%E1%BA%A9u%22+OR+%22nh%E1%BA%ADp+kh%E1%BA%A9u%22+OR+%22%C4%91%E1%BA%A7u+t%C6%B0%22+OR+%22chu%E1%BB%97i+cung+%E1%BB%A9ng%22%29+%28site%3Avnexpress.net+OR+site%3Atuoitre.vn+OR+site%3Athanhnien.vn+OR+site%3Avietnamnet.vn+OR+site%3Adantri.com.vn+OR+site%3Avietnamplus.vn%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=vi-VN",
+    "sourceEvidence": [
+      "https://vnexpress.net",
+      "https://tuoitre.vn",
+      "https://thanhnien.vn",
+      "https://vietnamnet.vn",
+      "https://dantri.com.vn",
+      "https://vietnamplus.vn"
+    ]
+  },
+  {
+    "name": "台灣・印尼移工",
+    "lang": "id",
+    "country": "印尼",
+    "region": "亞洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・印尼移工",
+    "requiredDomains": [
+      "antaranews.com",
+      "kompas.com",
+      "detik.com",
+      "tempo.co",
+      "cnnindonesia.com"
+    ],
+    "taiwanTopic": "migrant",
+    "url": "https://news.google.com/rss/search?q=Taiwan+%28%22pekerja+migran%22+OR+PMI+OR+TKI+OR+buruh+OR+gaji+OR+%22tenaga+kerja%22%29+%28site%3Aantaranews.com+OR+site%3Akompas.com+OR+site%3Adetik.com+OR+site%3Atempo.co+OR+site%3Acnnindonesia.com%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=id&gl=ID&ceid=ID%3Aid",
+    "fallback": "https://www.bing.com/news/search?q=Taiwan+%28%22pekerja+migran%22+OR+PMI+OR+TKI+OR+buruh+OR+gaji+OR+%22tenaga+kerja%22%29+%28site%3Aantaranews.com+OR+site%3Akompas.com+OR+site%3Adetik.com+OR+site%3Atempo.co+OR+site%3Acnnindonesia.com%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=id-ID",
+    "sourceEvidence": [
+      "https://antaranews.com",
+      "https://kompas.com",
+      "https://detik.com",
+      "https://tempo.co",
+      "https://cnnindonesia.com"
+    ]
+  },
+  {
+    "name": "台灣・印尼貿易",
+    "lang": "id",
+    "country": "印尼",
+    "region": "亞洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・印尼貿易",
+    "requiredDomains": [
+      "antaranews.com",
+      "kompas.com",
+      "detik.com",
+      "tempo.co",
+      "cnnindonesia.com"
+    ],
+    "taiwanTopic": "trade",
+    "url": "https://news.google.com/rss/search?q=Taiwan+%28perdagangan+OR+ekspor+OR+impor+OR+investasi+OR+%22rantai+pasok%22%29+%28site%3Aantaranews.com+OR+site%3Akompas.com+OR+site%3Adetik.com+OR+site%3Atempo.co+OR+site%3Acnnindonesia.com%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=id&gl=ID&ceid=ID%3Aid",
+    "fallback": "https://www.bing.com/news/search?q=Taiwan+%28perdagangan+OR+ekspor+OR+impor+OR+investasi+OR+%22rantai+pasok%22%29+%28site%3Aantaranews.com+OR+site%3Akompas.com+OR+site%3Adetik.com+OR+site%3Atempo.co+OR+site%3Acnnindonesia.com%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=id-ID",
+    "sourceEvidence": [
+      "https://antaranews.com",
+      "https://kompas.com",
+      "https://detik.com",
+      "https://tempo.co",
+      "https://cnnindonesia.com"
+    ]
+  },
+  {
+    "name": "台灣・立陶宛本地媒體",
+    "lang": "lt",
+    "country": "立陶宛",
+    "region": "歐洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・立陶宛本地媒體",
+    "requiredDomains": [
+      "lrt.lt",
+      "delfi.lt",
+      "15min.lt",
+      "lrytas.lt",
+      "vz.lt"
+    ],
+    "taiwanTopic": "",
+    "url": "https://news.google.com/rss/search?q=%28Taivanas+OR+Taivano+OR+Taivan%C4%85+OR+Taivane+OR+Taivanui+OR+Taivanu+OR+Taivanie%C4%8Di%C5%B3+OR+Taivanie%C4%8Diai+OR+Taip%C4%97jus+OR+Taip%C4%97jaus+OR+Taiwan%29+%28site%3Alrt.lt+OR+site%3Adelfi.lt+OR+site%3A15min.lt+OR+site%3Alrytas.lt+OR+site%3Avz.lt%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=lt&gl=LT&ceid=LT%3Alt",
+    "fallback": "https://www.bing.com/news/search?q=%28Taivanas+OR+Taivano+OR+Taivan%C4%85+OR+Taivane+OR+Taivanui+OR+Taivanu+OR+Taivanie%C4%8Di%C5%B3+OR+Taivanie%C4%8Diai+OR+Taip%C4%97jus+OR+Taip%C4%97jaus+OR+Taiwan%29+%28site%3Alrt.lt+OR+site%3Adelfi.lt+OR+site%3A15min.lt+OR+site%3Alrytas.lt+OR+site%3Avz.lt%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=lt-LT",
+    "sourceEvidence": [
+      "https://lrt.lt",
+      "https://delfi.lt",
+      "https://15min.lt",
+      "https://lrytas.lt",
+      "https://vz.lt"
+    ]
+  },
+  {
+    "name": "台灣・巴拉圭本地媒體",
+    "lang": "es",
+    "country": "巴拉圭",
+    "region": "南美洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・巴拉圭本地媒體",
+    "requiredDomains": [
+      "abc.com.py",
+      "ultimahora.com",
+      "lanacion.com.py",
+      "hoy.com.py"
+    ],
+    "taiwanTopic": "",
+    "url": "https://news.google.com/rss/search?q=%28Taiw%C3%A1n+OR+Taiwan%29+%28China+OR+Pek%C3%ADn+OR+diplomacia+OR+diplom%C3%A1ticas+OR+relaciones+OR+cooperaci%C3%B3n+OR+aliados+OR+Paraguay+OR+estrecho%29+%28site%3Aabc.com.py+OR+site%3Aultimahora.com+OR+site%3Alanacion.com.py+OR+site%3Ahoy.com.py%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=es-419&gl=PY&ceid=PY%3Aes-419",
+    "fallback": "https://www.bing.com/news/search?q=%28Taiw%C3%A1n+OR+Taiwan%29+%28China+OR+Pek%C3%ADn+OR+diplomacia+OR+diplom%C3%A1ticas+OR+relaciones+OR+cooperaci%C3%B3n+OR+aliados+OR+Paraguay+OR+estrecho%29+%28site%3Aabc.com.py+OR+site%3Aultimahora.com+OR+site%3Alanacion.com.py+OR+site%3Ahoy.com.py%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=es-PY",
+    "sourceEvidence": [
+      "https://abc.com.py",
+      "https://ultimahora.com",
+      "https://lanacion.com.py",
+      "https://hoy.com.py"
+    ]
+  },
+  {
+    "name": "台灣・瓜地馬拉本地媒體",
+    "lang": "es",
+    "country": "瓜地馬拉",
+    "region": "北美洲",
+    "watch": "taiwan",
+    "search": true,
+    "category": "",
+    "paid": false,
+    "publisher": "台灣・瓜地馬拉本地媒體",
+    "requiredDomains": [
+      "prensalibre.com",
+      "lahora.gt",
+      "soy502.com",
+      "emisorasunidas.com"
+    ],
+    "taiwanTopic": "",
+    "url": "https://news.google.com/rss/search?q=%28Taiw%C3%A1n+OR+Taiwan%29+%28China+OR+Pek%C3%ADn+OR+diplomacia+OR+diplom%C3%A1ticas+OR+relaciones+OR+cooperaci%C3%B3n+OR+aliados+OR+Guatemala+OR+estrecho%29+%28site%3Aprensalibre.com+OR+site%3Alahora.gt+OR+site%3Asoy502.com+OR+site%3Aemisorasunidas.com%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&hl=es-419&gl=GT&ceid=GT%3Aes-419",
+    "fallback": "https://www.bing.com/news/search?q=%28Taiw%C3%A1n+OR+Taiwan%29+%28China+OR+Pek%C3%ADn+OR+diplomacia+OR+diplom%C3%A1ticas+OR+relaciones+OR+cooperaci%C3%B3n+OR+aliados+OR+Guatemala+OR+estrecho%29+%28site%3Aprensalibre.com+OR+site%3Alahora.gt+OR+site%3Asoy502.com+OR+site%3Aemisorasunidas.com%29+-site%3Ataipeitimes.com+-site%3Afocustaiwan.tw+-site%3Acna.com.tw+-site%3Ataiwanplus.com+-site%3Arti.org.tw+-site%3Arti.tw+-site%3Ataiwannews.com.tw+-site%3Ataiwantoday.tw+-site%3Ataiwaninfo.nat.gov.tw+-site%3Ataiwanhoy.nat.gov.tw&format=rss&mkt=es-GT",
+    "sourceEvidence": [
+      "https://prensalibre.com",
+      "https://lahora.gt",
+      "https://soy502.com",
+      "https://emisorasunidas.com"
+    ]
   }
 ];
 const feeds = [
@@ -1469,13 +1680,15 @@ function isRegionalResearch(a){return isResearchArticle(a)&&!isTechArticle(a)&&/
 function isExcludedArticle(a){const names=(a?.f?.name||'')+' '+(a?.f?.publisher||'');if(/taipei\\s*times|台北時報/i.test(names))return true;return [a?.url,a?.publisherUrl].some(value=>{let decoded=String(value||'');for(let i=0;i<2;i++){try{decoded=decodeURIComponent(decoded)}catch{break}}return /(?:^|[/.?=&])(?:www\\.)?taipeitimes\\.com(?:[/:?&#]|$)/i.test(decoded)})}
 function articleDomainMatches(a,pattern){return [a.url,a.publisherUrl,a.f?.url].some(value=>{let decoded=String(value||'');for(let i=0;i<3;i++){try{decoded=decodeURIComponent(decoded)}catch{break}}return pattern.test(decoded)})}
 function isSocialArticle(a){return [a.f?.name,a.f?.publisher].some(n=>/^(?:facebook\\b|instagram\\b|threads\\b|twitter\\b|x$|x\\s*\\(twitter\\)|bluesky\\b|mastodon\\b|reddit\\b|tiktok\\b|youtube\\b|weibo\\b|微博|小紅書|小红书|臉書|脸书|抖音|ptt\\b|dcard\\b)/i.test(String(n||'').trim()))||articleDomainMatches(a,/(?:^|[/.?=&])(?:[a-z0-9-]+\\.)*(?:facebook\\.com|fb\\.com|fb\\.watch|fb\\.me|instagram\\.com|threads\\.net|threads\\.com|twitter\\.com|x\\.com|t\\.co|reddit\\.com|redd\\.it|tiktok\\.com|douyin\\.com|youtube\\.com|youtu\\.be|weibo\\.com|weibo\\.cn|xiaohongshu\\.com|xhslink\\.com|bilibili\\.com|b23\\.tv|ptt\\.cc|dcard\\.tw|t\\.me|telegram\\.me|vk\\.com|linkedin\\.com|bsky\\.app|mastodon\\.social|tumblr\\.com|quora\\.com|zhihu\\.com|tieba\\.baidu\\.com)(?:[/:?&#]|$)/i)}
+function isTaiwanDomesticArticle(a){const folded=[a.f?.name,a.f?.publisher].filter(Boolean).join(' ').normalize('NFKD').replace(/\\p{M}/gu,'');return ['台灣','臺灣','台湾','Taiwan','TW'].includes(a.f?.country)||/taipei\\s*times|focus\\s*taiwan|taiwan\\s*\\+|taiwan\\s*plus|taiwan\\s*news|taiwan\\s*today|radio\\s*taiwan\\s*intern(?:ational|asional|acional)|radio\\s*taiwan\\s*internationale|central\\s*news\\s*agency|agencia\\s*central\\s*de\\s*noticias|中央社|中央通訊社|中央通讯社|中央廣播|中央广播|央廣|央广|台灣國際廣播|台北時報|^(?:rti)(?:\\b|\\s)/i.test(folded)||articleDomainMatches(a,/(?:^|[/.?=&])(?:[a-z0-9-]+\\.)*(?:cna\\.com\\.tw|focustaiwan\\.tw|taiwanplus\\.com|taipeitimes\\.com|rti\\.org\\.tw|rti\\.tw|taiwannews\\.com(?:\\.tw)?|taiwantoday\\.tw|taiwaninfo\\.nat\\.gov\\.tw|taiwanhoy\\.nat\\.gov\\.tw|pts\\.org\\.tw|ftvnews\\.com\\.tw|tvbs\\.com\\.tw|udn\\.com|nownews\\.com|storm\\.mg|thenewslens\\.com)(?:[/:?&#]|$)/i)}
+function taiwanArticleAllowed(a){const text=a.title+' '+a.desc;if(isTaiwanDomesticArticle(a)||isSocialArticle(a)||!isTaiwan(text))return false;if(a.f?.lang==='es'&&!/pekin|beijing|diploma|relacion|aliad|estrecho|soberan|independen|reunifica|una sola|paraguay|guatemala|cooperacion|reconoc|presiden|gobierno|ejercito|militar|amenaza|invasion|defensa|separatis|politic|tension|posicion|postura|cancill|embajad|vincul|disput/i.test(text.normalize('NFKD').replace(/\\p{M}/gu,'')))return false;return true}
 function explanationMarkup(a){if((a.f.lang||'en')==='en')return '';const chinese=/^zh(?:-|$)/i.test(a.f.lang||'');return '<details class="simple-explanation" data-explanation-url="'+esc(a.url)+'"><summary>簡單中文解釋'+(chinese?'':' · 點擊編譯')+'</summary><p class="explanation-text">'+(chinese?esc(a.desc||a.title):'依原文標題與 RSS 短摘錄編譯，不含全文。')+'</p><small class="explanation-note">'+(chinese?'原文已是中文；此處引用來源摘要。':'AI 解釋，請與原文交叉核對。')+'</small></details>'}
 const explanationCache=new Map();
 function bindExplanations(data){document.querySelectorAll('[data-explanation-url]').forEach(panel=>panel.addEventListener('toggle',async()=>{if(!panel.open||panel.dataset.loading||panel.dataset.complete)return;const a=data.find(a=>a.url===panel.dataset.explanationUrl);if(!a||/^en$|^zh(?:-|$)/i.test(a.f.lang||'en'))return;const text=panel.querySelector('.explanation-text'),note=panel.querySelector('.explanation-note');const key=a.f.id+'|'+a.url;panel.dataset.loading='1';text.textContent='正在編譯簡單中文解釋…';try{let result=explanationCache.get(key);if(!result){const response=await fetch('/api/explain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:a.f.id,url:a.url}),signal:AbortSignal.timeout(45000)});result=await response.json();if(!response.ok)throw Error(result.message||'暫時無法編譯');explanationCache.set(key,result)}text.textContent=result.explanation;note.textContent='AI 依來源標題與短摘錄編譯 · '+new Date(result.generatedAt).toLocaleString('zh-TW')+' · 請核對原文';panel.dataset.complete='1'}catch(error){text.textContent=error.message+'。請閱讀上方原文；收合後可再試。'}finally{delete panel.dataset.loading}}))}
 
 function isFacebookArticle(a){return [a.f?.name,a.f?.publisher].some(n=>/^(?:facebook\\b|臉書|脸书|fb\\b)/i.test(String(n||'').trim()))||articleDomainMatches(a,/(?:^|[/.?=&])(?:[a-z0-9-]+\\.)*(?:facebook\\.com|fb\\.com|fb\\.watch|fb\\.me)(?:[/:?&#]|$)/i)}
 function isPaidArticle(a){return !!(a.paid||a.f?.paid)||articleDomainMatches(a,/(?:^|[/.?=&])(?:[a-z0-9-]+\\.)*(?:ft\\.com|wsj\\.com|bloomberg\\.com|economist\\.com|lemonde\\.fr|lefigaro\\.fr|nikkei\\.com|nytimes\\.com|washingtonpost\\.com|japantimes\\.co\\.jp)(?:[/:?&#]|$)/i)||/^(?:The Japan Times|Financial Times|The Wall Street Journal|Bloomberg|The Economist|Nikkei Asia)$/i.test(a.f?.name||'')||/subscriber.only|subscription required|premium content|paywall|有料記事|会員限定|有料会員|この記事は有料|有料です|유료기사|유료회원|구독자 전용|付費專享|付费专享|付費閱讀|付费阅读|會員限定|会员专享/i.test(a.title+' '+a.desc)}
-function sectionAllowsArticle(a,section){const f=a.f||{},text=a.title+' '+a.desc,paid=isPaidArticle(a);switch(section){case 'all':return !paid&&!isResearchArticle(a);case 'paid':return paid;case 'tech':return isTechArticle(a);case 'think':return isRegionalResearch(a);case 'taiwan':return isTaiwan(text)&&!isSocialArticle(a);case 'f16':return f.lang==='en'&&isF16(text);case 'seasia':return f.watch==='seasia'||f.lang==='en'&&['新加坡','馬來西亞','越南','泰國','緬甸','寮國','印尼'].includes(f.country);case 'china':return f.watch==='china'||['中國','香港','澳門'].includes(f.country);case 'jpkorea':return !paid&&(f.watch==='jpkorea'||['日本','韓國'].includes(f.country));case 'saved':return true;default:return false}}
+function sectionAllowsArticle(a,section){const f=a.f||{},text=a.title+' '+a.desc,paid=isPaidArticle(a);switch(section){case 'all':return !paid&&!isResearchArticle(a);case 'paid':return paid;case 'tech':return isTechArticle(a);case 'think':return isRegionalResearch(a);case 'taiwan':return taiwanArticleAllowed(a);case 'f16':return f.lang==='en'&&isF16(text);case 'seasia':return f.watch==='seasia'||f.lang==='en'&&['新加坡','馬來西亞','越南','泰國','緬甸','寮國','印尼'].includes(f.country);case 'china':return f.watch==='china'||['中國','香港','澳門'].includes(f.country);case 'jpkorea':return !paid&&(f.watch==='jpkorea'||['日本','韓國'].includes(f.country));case 'saved':return true;default:return false}}
 function sectionPriority(a,section){const f=a.f||{};if(section==='china')return (['zh','zh-Hant'].includes(f.lang)?0:4)+(['中國','香港','澳門'].includes(f.country)?0:2)+(f.search?1:0);if(section==='jpkorea')return (['ja','ko'].includes(f.lang)?0:4)+(['日本','韓國'].includes(f.country)?0:2)+(f.search?1:0);return Number(!!f.search)}
 function buildNewsTrends(articles,now=Date.now()){
   const topics=[['台海與中國','Taiwan China',/taiwan|strait|china|beijing|台灣|臺灣|台湾|台海|中國|中国|北京|大陸|大陆|中国|대만|중국/i],['俄烏戰爭','Russia Ukraine',/ukraine|russia|putin|烏克蘭|乌克兰|俄羅斯|俄罗斯|ウクライナ|ロシア|우크라이나|러시아/i],['中東局勢','Middle East Israel Iran',/israel|gaza|iran|lebanon|以色列|加薩|加沙|伊朗|イスラエル|イラン|이스라엘|이란/i],['美國政治','US politics',/trump|white house|us election|u\\.s\\. election|川普|特朗普|白宮|白宫|トランプ|트럼프/i],['全球經濟','global economy trade',/inflation|tariff|interest rate|central bank|trade war|通膨|通胀|關稅|关税|利率|貿易|贸易|インフレ|関税|금리|관세/i],['科技與人工智慧','AI semiconductor technology',/\\bAI\\b|artificial intelligence|semiconductor|nvidia|人工智慧|人工智能|晶片|芯片|半導体|반도체|인공지능/i],['東南亞動態','Southeast Asia news',/singapore|malaysia|vietnam|thailand|myanmar|indonesia|新加坡|馬來西亞|马来西亚|越南|泰國|泰国|緬甸|缅甸|印尼|シンガポール|싱가포르/i],['日韓局勢','Japan Korea news',/japan|korea|日本|韓國|韩国|朝鮮|朝鲜|한국|북한/i]];
@@ -1485,7 +1698,7 @@ function buildNewsTrends(articles,now=Date.now()){
 }
 
 function mergeCategory(c){if(['政治','經濟','政治與經濟'].includes(c))return '政治與經濟';if(['科技','AI與科技'].includes(c))return 'AI與科技';return ['醫藥','健康','醫療與健康'].includes(c)?'醫療與健康':['藝術','娛樂','藝術與娛樂'].includes(c)?'藝術與娛樂':c}
-function isTaiwan(t){const folded=String(t).normalize('NFKD').replace(/\\p{M}/gu,'').replace(/[đĐ]/g,'d').toLowerCase();return /taiwan|taivan|dai\\s+loan/.test(folded)||/台灣|臺灣|台湾|대만|ไต้หวัน/.test(t)}
+function isTaiwan(t){const folded=String(t).normalize('NFKD').replace(/\\p{M}/gu,'').replace(/[đĐ]/g,'d').toLowerCase();return /taiwan|taivan|taipej|dai\\s+loan/.test(folded)||/台灣|臺灣|台湾|대만|ไต้หวัน/.test(t)}
 function isF16(t){return /\\bf[\\s‐‑‒–—-]*16[a-z]{0,2}\\b|\\bfighting[\\s-]+falcons?\\b/i.test(t)}
 function titleKey(t){return String(t).normalize('NFKC').toLowerCase().replace(/[\\p{P}\\p{S}\\s]+/gu,'')}
 function deduplicate(list){list=list.filter(a=>!isExcludedArticle(a));const titles=new Set,urls=new Set;const result=[];for(const a of [...list].sort((a,b)=>Number(!!a.f.watch)-Number(!!b.f.watch)||b.date-a.date)){const key=titleKey(a.title);if(titles.has(key)||urls.has(a.url))continue;titles.add(key);urls.add(a.url);result.push(a)}return result.sort((a,b)=>b.date-a.date)}
@@ -1500,9 +1713,9 @@ function category(t,f){if(isTechArticle({title:t,desc:'',f}))return 'AI與科技
 ['政治',/\\b(politic\\w*|elections?|president\\w*|minister\\w*|parliament\\w*|diplomac\\w*|government\\w*|congress\\w*)\\b|政治|選挙|首相|大統領|国会|外交|政府|정치|선거|대통령|총리|국회|외교|정부/i]
 ])if(re.test(t))return mergeCategory(name);return '綜合'}
 function matchesPublisher(a,domain){for(const value of [a.publisherUrl,a.url]){try{const host=new URL(value).hostname;if(host===domain||host.endsWith('.'+domain))return true}catch{}}const name=(a.f.name||'').toLowerCase();const names={'thepaper.cn':['澎湃','thepaper'],'brookings.edu':['brookings','布鲁金斯'],'rand.org':['rand'],'press.armywarcollege.edu':['war college','army','parameters'],'usnwc.edu':['naval war','usnwc']};return (names[domain]||[]).some(alias=>name.includes(alias))}
-function parse(xml,f){const d=new DOMParser().parseFromString(xml,'text/xml');if(d.querySelector('parsererror'))throw Error('RSS 格式無法解析');return [...d.querySelectorAll('item,entry')].slice(0,f.watch?100:70).map(n=>{const get=k=>[...n.getElementsByTagName('*')].find(e=>e.localName.toLowerCase()===k.toLowerCase())?.textContent||'';const sourceNode=n.querySelector('source');const sourceName=plain(get('source'));let title=plain(get('title'));if(sourceName&&title.endsWith(' - '+sourceName))title=title.slice(0,-sourceName.length-3).trim();const desc=plain(get('description')||get('summary')||get('content')).slice(0,260);const a=n.querySelector('link');const url=safe(a?.getAttribute('href')||a?.textContent||get('guid'));const raw=get('pubDate')||get('published')||get('updated')||get('date');const date=Date.parse(raw)||0;const text=title+' '+desc;let lang=f.lang;if(f.lang==='ko'||f.lang==='ja'){if(/[가-힣]/.test(title))lang='ko';else if(/[ぁ-ヿ]/.test(title))lang='ja';else if(!/[一-龯]/.test(title)&&/[a-z]{3}/i.test(title))lang='en'}return{title,desc,url,date,publisherUrl:sourceNode?.getAttribute('url')||get('SourceURL')||'',f:{...f,lang,name:sourceName||f.name,country:f.search&&!f.requiredDomain?'所在地未標示':f.country},cat:category(text,f),paid:false}}).map(a=>({...a,paid:isPaidArticle(a)})).filter(a=>a.title&&a.url&&!isExcludedArticle(a)).filter(a=>!f.requiredDomain||matchesPublisher(a,f.requiredDomain)).filter(a=>!f.requiredDomains||f.requiredDomains.some(domain=>matchesPublisher(a,domain))).filter(a=>!f.watch||(f.watch==='taiwan'?isTaiwan(a.title+' '+a.desc)&&!isSocialArticle(a):f.watch==='f16'?a.f.lang==='en'&&isF16(a.title+' '+a.desc):true)).filter(a=>f.category!=='智庫'||isTechArticle(a)||isRegionalResearch(a))}
+function parse(xml,f){const d=new DOMParser().parseFromString(xml,'text/xml');if(d.querySelector('parsererror'))throw Error('RSS 格式無法解析');return [...d.querySelectorAll('item,entry')].slice(0,f.watch?100:70).map(n=>{const get=k=>[...n.getElementsByTagName('*')].find(e=>e.localName.toLowerCase()===k.toLowerCase())?.textContent||'';const sourceNode=n.querySelector('source');const sourceName=plain(get('source'));let title=plain(get('title'));if(sourceName&&title.endsWith(' - '+sourceName))title=title.slice(0,-sourceName.length-3).trim();const desc=plain(get('description')||get('summary')||get('content')).slice(0,260);const a=n.querySelector('link');const url=safe(a?.getAttribute('href')||a?.textContent||get('guid'));const raw=get('pubDate')||get('published')||get('updated')||get('date');const date=Date.parse(raw)||0;const text=title+' '+desc;let lang=f.lang;if(f.lang==='ko'||f.lang==='ja'){if(/[가-힣]/.test(title))lang='ko';else if(/[ぁ-ヿ]/.test(title))lang='ja';else if(!/[一-龯]/.test(title)&&/[a-z]{3}/i.test(title))lang='en'}return{title,desc,url,date,publisherUrl:sourceNode?.getAttribute('url')||get('SourceURL')||'',f:{...f,lang,name:sourceName||f.name,country:f.search&&!f.requiredDomain&&!f.requiredDomains?'所在地未標示':f.country},cat:category(text,f),paid:false}}).map(a=>({...a,paid:isPaidArticle(a)})).filter(a=>a.title&&a.url&&!isExcludedArticle(a)).filter(a=>!f.requiredDomain||matchesPublisher(a,f.requiredDomain)).filter(a=>!f.requiredDomains||f.requiredDomains.some(domain=>matchesPublisher(a,domain))).filter(a=>!f.watch||(f.watch==='taiwan'?taiwanArticleAllowed(a):f.watch==='f16'?a.f.lang==='en'&&isF16(a.title+' '+a.desc):true)).filter(a=>f.category!=='智庫'||isTechArticle(a)||isRegionalResearch(a))}
 function change(v){view=v;resetFilters()}window.change=change;
-function render(){document.body.classList.toggle('calendar-mode',view==='calendar');$('calendar-panel').hidden=view!=='calendar';renderCalendar();renderFilterSummary();renderNewsTrends();$('headline-ticker').hidden=view!=='all';const note=$('maintenance');note.hidden=view!=='sources';note.textContent=maintenance?.managed?'來源每六小時分批檢查，連續三次失敗即停用。每週一 09:00（台北）檢查候補。已停用 '+feeds.filter(f=>f.disabled).length+' 個來源。'+(maintenance.weekly?' 上次週檢 '+new Date(maintenance.weekly).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):''):maintenance?.error||(maintenance?'此環境未接上來源維護資料庫。':'正在載入來源維護狀態。'); $('nav').innerHTML=menus.map(m=>'<button data-view="'+m[0]+'" class="'+(view===m[0]?'active':'')+'">'+m[1]+'　'+m[2]+'</button>').join('');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>change(b.dataset.view));$('title').textContent=menus.find(m=>m[0]===view)[2]+'.';$('subtitle').textContent=view==='tech'?'人工智慧、新科技、科學學術、研究與預測報告，集中閱讀。':view==='seasia'?'新加坡、馬來西亞、越南、泰國、緬甸、寮國與印尼，優先呈現本地英文媒體。':view==='china'?'優先呈現中國、香港及澳門本地媒體的簡體與繁體中文報導。':view==='jpkorea'?'優先呈現日本、韓國本地日文與韓文報導；付費或可能受限連結集中於「付費報導」。':view==='think'?'聚焦兩岸關係、亞太軍事、印太事務及區域安全；AI、科技及預測研究請至「AI與科技」。':view==='paid'?'訂閱媒體與已標示存取限制的文章，在這裡集中閱讀。':view==='sources'?'每個來源的即時連線狀態，清楚可查。':'跨越時區與疆界，讓重要的新聞來到你面前。';$('topics').style.display=view==='sources'?'none':'grid';$('watchnote').hidden=!['taiwan','f16'].includes(view);$('watchnote').textContent=view==='taiwan'?'台灣多語追蹤：法 Taïwan / Taiwan・德 Taiwan・西 Taiwán / Taiwan・越 Đài Loan・印尼 Taiwan・泰 ไต้หวัน・立陶宛 Taivanas / Taivano / Taiwan。另納入既有英日韓來源的相關內容；依標題與 RSS 摘錄比對，重複標題只顯示一則，排除社群平台貼文與影音；一般媒體報導社群事件仍可收錄。':view==='f16'?'英文 F-16 追蹤：F-16、F16、F 16、Fighting Falcon，涵蓋美英印澳新聞索引及航空軍事媒體；含付費與研究內容並保留標記。RSS 與新聞索引有收錄上限，無法保證網路所有報導均收齊。':'';$('topics').innerHTML=topics.map(t=>'<button class="topic '+((t[2]?view===t[2]:topic===t[0]&&!['tech','think','taiwan','f16','seasia','china','jpkorea','paid'].includes(view))?'active':'')+'" data-topic="'+t[0]+'"><span>'+t[1]+'</span>'+t[0]+'</button>').join('');document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const selected=topics.find(t=>t[0]===b.dataset.topic);if(selected[2]){change(selected[2]);return}if(['think','taiwan','f16','seasia','china','jpkorea'].includes(view)){view='all'}topic=b.dataset.topic;limit=40;render()});$('stats').innerHTML='<span><b>'+feeds.filter(f=>!f.disabled).length+'</b>啟用來源</span><span><b>'+items.length+'</b>已取得文章</span><span><b>'+Object.values(status).filter(s=>s.ok).length+'</b>來源連線成功</span><span><b>5 min</b>自動同步</span>';$('coverage').innerHTML=continents.map(r=>{const c=coverage(r);return '<button class="coverageitem" data-continent="'+r+'">'+r+'<b>'+c.total+'</b>家新聞媒體<small>連線 '+c.online+' / '+c.total+' · 智庫 '+c.research+'</small></button>'}).join('');document.querySelectorAll('[data-continent]').forEach(b=>b.onclick=()=>{view='sources';topic='全部';$('region').value=b.dataset.continent;$('language').value='';$('source').value='';$('search').value='';render()});$('regions').innerHTML=continents.map(r=>'<div class="regionrow"><span>'+r+'</span><span>'+coverage(r).total+' 家媒體</span></div>').join('');$('live').textContent=busy?'● 來源同步中 '+loadedSources+'/'+totalSources:last?'● 最後同步 '+last.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'尚未同步';
+function render(){document.body.classList.toggle('calendar-mode',view==='calendar');$('calendar-panel').hidden=view!=='calendar';renderCalendar();renderFilterSummary();renderNewsTrends();$('headline-ticker').hidden=view!=='all';const note=$('maintenance');note.hidden=view!=='sources';note.textContent=maintenance?.managed?'來源每六小時分批檢查，連續三次失敗即停用。每週一 09:00（台北）檢查候補。已停用 '+feeds.filter(f=>f.disabled).length+' 個來源。'+(maintenance.weekly?' 上次週檢 '+new Date(maintenance.weekly).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):''):maintenance?.error||(maintenance?'此環境未接上來源維護資料庫。':'正在載入來源維護狀態。'); $('nav').innerHTML=menus.map(m=>'<button data-view="'+m[0]+'" class="'+(view===m[0]?'active':'')+'">'+m[1]+'　'+m[2]+'</button>').join('');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>change(b.dataset.view));$('title').textContent=menus.find(m=>m[0]===view)[2]+'.';$('subtitle').textContent=view==='tech'?'人工智慧、新科技、科學學術、研究與預測報告，集中閱讀。':view==='seasia'?'新加坡、馬來西亞、越南、泰國、緬甸、寮國與印尼，優先呈現本地英文媒體。':view==='china'?'優先呈現中國、香港及澳門本地媒體的簡體與繁體中文報導。':view==='jpkorea'?'優先呈現日本、韓國本地日文與韓文報導；付費或可能受限連結集中於「付費報導」。':view==='think'?'聚焦兩岸關係、亞太軍事、印太事務及區域安全；AI、科技及預測研究請至「AI與科技」。':view==='paid'?'訂閱媒體與已標示存取限制的文章，在這裡集中閱讀。':view==='sources'?'每個來源的即時連線狀態，清楚可查。':'跨越時區與疆界，讓重要的新聞來到你面前。';$('topics').style.display=view==='sources'?'none':'grid';$('watchnote').hidden=!['taiwan','f16'].includes(view);$('watchnote').textContent=view==='taiwan'?'台灣多語追蹤：保留法文、德文、泰文與既有英日韓來源；西文聚焦邦交、中國立場及兩岸關係，加入巴拉圭與瓜地馬拉本地媒體。越南文、印尼文保留廣泛追蹤並加強移工、貿易；立陶宛追蹤 Taivanas／Taivano／Taivaniečių／Taipėjaus 等詞形及本地媒體。依標題與短摘錄去重；排除社群貼文及中央社、TaiwanPlus、Taipei Times、央廣等台灣媒體，保留非英文報導的簡單中文解釋。':view==='f16'?'英文 F-16 追蹤：F-16、F16、F 16、Fighting Falcon，涵蓋美英印澳新聞索引及航空軍事媒體；含付費與研究內容並保留標記。RSS 與新聞索引有收錄上限，無法保證網路所有報導均收齊。':'';$('topics').innerHTML=topics.map(t=>'<button class="topic '+((t[2]?view===t[2]:topic===t[0]&&!['tech','think','taiwan','f16','seasia','china','jpkorea','paid'].includes(view))?'active':'')+'" data-topic="'+t[0]+'"><span>'+t[1]+'</span>'+t[0]+'</button>').join('');document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const selected=topics.find(t=>t[0]===b.dataset.topic);if(selected[2]){change(selected[2]);return}if(['think','taiwan','f16','seasia','china','jpkorea'].includes(view)){view='all'}topic=b.dataset.topic;limit=40;render()});$('stats').innerHTML='<span><b>'+feeds.filter(f=>!f.disabled).length+'</b>啟用來源</span><span><b>'+items.length+'</b>已取得文章</span><span><b>'+Object.values(status).filter(s=>s.ok).length+'</b>來源連線成功</span><span><b>5 min</b>自動同步</span>';$('coverage').innerHTML=continents.map(r=>{const c=coverage(r);return '<button class="coverageitem" data-continent="'+r+'">'+r+'<b>'+c.total+'</b>家新聞媒體<small>連線 '+c.online+' / '+c.total+' · 智庫 '+c.research+'</small></button>'}).join('');document.querySelectorAll('[data-continent]').forEach(b=>b.onclick=()=>{view='sources';topic='全部';$('region').value=b.dataset.continent;$('language').value='';$('source').value='';$('search').value='';render()});$('regions').innerHTML=continents.map(r=>'<div class="regionrow"><span>'+r+'</span><span>'+coverage(r).total+' 家媒體</span></div>').join('');$('live').textContent=busy?'● 來源同步中 '+loadedSources+'/'+totalSources:last?'● 最後同步 '+last.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}):'尚未同步';
 const q=$('search').value.toLowerCase(),region=$('region').value,source=$('source').value,language=$('language').value,hours=+$('period').value;let data=(view==='saved'?saved:items).filter(a=>{const text=a.title+' '+a.desc;const allowed=sectionAllowsArticle(a,view);return allowed&&(topic==='全部'||(topic==='AI與科技'?isTech(text)||mergeCategory(a.cat)===topic:mergeCategory(a.cat)===topic))&&(!region||a.f.region===region)&&(!source||a.f.id===+source)&&(!language||(a.f.lang||'en')===language)&&(!hours||a.date>Date.now()-hours*3600000)&&(text+' '+a.f.name).toLowerCase().includes(q)});data=deduplicate(data);if(['seasia','china','jpkorea'].includes(view))data.sort((a,b)=>sectionPriority(a,view)-sectionPriority(b,view)||b.date-a.date);$('count').textContent=data.length+' 篇';$('listtitle').textContent=view==='tech'?'AI與科技・新聞與研究 / AI & SCIENCE':view==='think'?'智庫研究與分析 / RESEARCH':view==='seasia'?'東南亞英文新聞 / SOUTHEAST ASIA':view==='china'?'中國與港澳 / CHINA, HONG KONG & MACAO':view==='jpkorea'?'日韓原文新聞 / JAPAN & KOREA':view==='sources'?'來源目錄 / SOURCE DIRECTORY':view==='taiwan'?'台灣多語新聞 / TAIWAN WATCH':view==='f16'?'F-16 英文報導 / F-16 WATCH':'最新報導 / LATEST DISPATCHES';$('more').hidden=data.length<=limit||view==='sources';
 if(view==='sources'){$('count').textContent=feeds.length+' 個來源';$('list').innerHTML='<div class="sourcegrid">'+feeds.filter(f=>(!language||f.lang===language)&&(!region||f.region===region)&&(!source||f.id===+source)&&(f.name+' '+f.country).toLowerCase().includes(q)).map(f=>'<div class="sourcecard"><h3>'+esc(f.name)+'</h3><div class="tiny">'+f.country+' · '+languageNames[f.lang]+' · '+f.region+(f.category==='智庫'?' · 智庫':'')+(f.watch?' · 專題追蹤':'')+'</div><p class="'+(status[f.id]?.ok?'statusok':'statusbad')+'">'+(f.disabled?'■ 已停用 · 連續三次失敗'+(f.failureReason?' · '+esc(f.failureReason):'')+(f.replacement?' · 已補入 '+esc(f.replacement):' · 等待同區候補'):status[f.id]?status[f.id].ok?'● 已取得 '+status[f.id].count+' 篇符合條件內容':'○ '+esc(status[f.id].error):'◌ 等待連線')+'</p>'+(f.disabled?'':'<a class="tiny" href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">開啟 RSS ↗</a>')+'</div>').join('')+'</div>';return}
 $('list').innerHTML=data.length?data.slice(0,limit).map((a,i)=>'<article class="article"><div class="num">'+String(i+1).padStart(2,'0')+'</div><div><div class="meta"><strong>'+esc(a.f.name)+'</strong><span>'+esc(a.f.country)+'</span><span>'+languageNames[a.f.lang||'en']+'</span><span>'+(a.date?new Date(a.date).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'日期未提供')+'</span></div><h3 lang="'+(a.f.lang||'en')+'"><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.title)+' ↗</a></h3><p>'+esc(a.desc)+'</p>'+explanationMarkup(a)+'<span class="tag">'+esc(mergeCategory(a.cat))+'</span>'+(isPaidArticle(a)?'<span class="tag pay">▣ 付費來源／可能受限</span>':'')+(a.f.category==='智庫'?'<span class="tag">'+esc(a.f.organizationType||'英文研究與評論')+'</span>':a.f.organizationType?'<span class="tag">'+esc(a.f.organizationType)+'</span>':'')+(a.f.search?'<span class="tag">'+(a.f.index==='bing'?'Bing':'Google')+' 新聞索引 ↗</span>':'')+'</div><button class="bookmark" data-url="'+esc(a.url)+'" aria-label="收藏文章">'+(saved.some(s=>s.url===a.url)?'★':'☆')+'</button></article>').join(''):'<div class="empty">'+(busy?'◌ 正在讀取全球新聞來源…':'目前沒有符合條件的文章。<br>可調整篩選，或前往「來源與連線」查看供稿狀態。')+'</div>';bindExplanations(data);document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>{const a=data.find(a=>a.url===b.dataset.url);saved=saved.some(s=>s.url===a.url)?saved.filter(s=>s.url!==a.url):[...saved,a];try{localStorage.setItem('worldwire-saved',JSON.stringify(saved))}catch{}render()})}
