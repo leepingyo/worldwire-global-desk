@@ -191,3 +191,9 @@ Node ICU78.3對2027-02-06顯示臘月三十，與官方春節日不符，因此2
 新增驗證：`node scripts/check-taiwan.mjs`。7 個新增 Google News RSS 均實測 HTTP 200，來源標籤確認為當地媒體；索引收錄及來源限制仍可能造成延遲、缺漏。
 實站修正：Cloudflare 執行端對 Google News 可能無法連線，改以精簡的 Bing RSS 備援查詢維持收錄；本地媒體核對支援 Bing 公開 apiclick 轉址內的原始網址，不需額外請求轉址目的地。保留完整 Google 主查詢、前端來源名單及台灣媒體排除規則。
 
+## 原創 Q 版耶誕主題
+
+頁首加入原創 SVG 耶誕老人、雪橇、兩隻麋鹿、雪人及冬夜雪景；全站採耶誕紅、森林綠、奶油白與金色，Logo 戴上耶誕帽。角色浮動、揮手、麋鹿步伐、星光及飄雪以 CSS 動畫呈現，不使用付費圖庫、第三方插圖、外部字型或動畫套件。
+
+素材保存在 `assets/christmas-scene.svg`、`assets/worldwire-christmas-logo.svg`、`assets/christmas-theme.css`，同步內嵌於 Worker 供單檔部署。原版 `/logo.svg` 保留，節慶 Logo 使用 `/christmas-logo.svg`。按「暫停動畫」可停止所有新增角色與飄雪效果，設定存在本機；尊重 `prefers-reduced-motion`，手機減少雪花數量。裝飾不攔截滑鼠，保留原新聞資料、分類、搜尋、跑馬燈、行事曆及來源維護邏輯。
+
