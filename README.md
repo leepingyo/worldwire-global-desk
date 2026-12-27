@@ -197,3 +197,7 @@ Node ICU78.3對2027-02-06顯示臘月三十，與官方春節日不符，因此2
 
 素材保存在 `assets/christmas-scene.svg`、`assets/worldwire-christmas-logo.svg`、`assets/christmas-theme.css`，同步內嵌於 Worker 供單檔部署。原版 `/logo.svg` 保留，節慶 Logo 使用 `/christmas-logo.svg`。按「暫停動畫」可停止所有新增角色與飄雪效果，設定存在本機；尊重 `prefers-reduced-motion`，手機減少雪花數量。裝飾不攔截滑鼠，保留原新聞資料、分類、搜尋、跑馬燈、行事曆及來源維護邏輯。
 
+## 2027 跨年迎新主題
+
+以原創 SVG 替換耶誕橫幅：台北101、雪梨歌劇院、紐約時代廣場、2027標誌、錯開循環的煙火及紙花動畫，採午夜藍、金色、粉紫與湖水綠。Logo 改戴派對帽；不使用外部圖庫、字型或套件。手機加上清楚的三地標文字標示；「暫停動畫」同步停止煙火、紙花及跨年球燈光，保留本機設定並尊重減少動態效果偏好。素材為 `assets/newyear-2027-scene.svg`、`assets/worldwire-newyear-logo.svg`、`assets/newyear-2027-theme.css`，內嵌於 Worker；新 Logo 路徑 `/newyear-logo.svg`。新聞收錄、分類、行事曆與既有資料邏輯不變。
+
